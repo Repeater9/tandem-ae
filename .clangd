@@ -1,0 +1,8 @@
+CompileFlags:
+  Remove:
+    - -forward-unknown-to-host-compiler
+    - --options-file
+    - --ptxas-options=*
+    - --resource-usage
+    - --generate-code=*
+    - --maxrregcount=*

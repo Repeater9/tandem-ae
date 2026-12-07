@@ -1,0 +1,846 @@
+{
+  "format": "ce-connection-v2",
+  "name": "reduce_scatter_pairwise_np4_m24_k1",
+  "collective": "reducescatter",
+  "buffer_aliasing": "disjoint",
+  "num_blocks": 24,
+  "num_threads_per_block": 512,
+  "buffer_alignment": 16,
+  "message_size_constraints": {
+    "min_bytes": 1048576,
+    "max_bytes": 1073741824,
+    "multiple_of": 64
+  },
+  "metadata": {
+    "template": "pairwise_reduce_scatter",
+    "chunk_count": 1,
+    "reduction_groups": [
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "rs_proxy_order": "chunk_major",
+    "grouping_search": {
+      "transitions": 6,
+      "rejected_transitions": 0,
+      "pruned_labels": 0,
+      "bound_pruned_labels": 3,
+      "peak_labels": 1,
+      "terminal_labels": 1,
+      "simulated_events": 137,
+      "warm_start_candidates": 4
+    },
+    "grouping_latency_us": 75.97366661628976,
+    "inplace": false
+  },
+  "transfers": [
+    {
+      "id": "pairwise.rs.c0.p1.r0_to_r1",
+      "sender": 0,
+      "receiver": 1,
+      "extent": {
+        "offset_units": 1,
+        "length_units": 1,
+        "total_units": 4
+      },
+      "source": {
+        "buffer": "input",
+        "range": {
+          "offset_units": 1,
+          "length_units": 1,
+          "total_units": 4
+        }
+      },
+      "destination": {
+        "buffer": "recv_fifo",
+        "transfer": "pairwise.rs.c0.p1.r0_to_r1"
+      }
+    },
+    {
+      "id": "pairwise.rs.c0.p1.r1_to_r2",
+      "sender": 1,
+      "receiver": 2,
+      "extent": {
+        "offset_units": 2,
+        "length_units": 1,
+        "total_units": 4
+      },
+      "source": {
+        "buffer": "input",
+        "range": {
+          "offset_units": 2,
+          "length_units": 1,
+          "total_units": 4
+        }
+      },
+      "destination": {
+        "buffer": "recv_fifo",
+        "transfer": "pairwise.rs.c0.p1.r1_to_r2"
+      }
+    },
+    {
+      "id": "pairwise.rs.c0.p1.r2_to_r3",
+      "sender": 2,
+      "receiver": 3,
+      "extent": {
+        "offset_units": 3,
+        "length_units": 1,
+        "total_units": 4
+      },
+      "source": {
+        "buffer": "input",
+        "range": {
+          "offset_units": 3,
+          "length_units": 1,
+          "total_units": 4
+        }
+      },
+      "destination": {
+        "buffer": "recv_fifo",
+        "transfer": "pairwise.rs.c0.p1.r2_to_r3"
+      }
+    },
+    {
+      "id": "pairwise.rs.c0.p1.r3_to_r0",
+      "sender": 3,
+      "receiver": 0,
+      "extent": {
+        "offset_units": 0,
+        "length_units": 1,
+        "total_units": 4
+      },
+      "source": {
+        "buffer": "input",
+        "range": {
+          "offset_units": 0,
+          "length_units": 1,
+          "total_units": 4
+        }
+      },
+      "destination": {
+        "buffer": "recv_fifo",
+        "transfer": "pairwise.rs.c0.p1.r3_to_r0"
+      }
+    },
+    {
+      "id": "pairwise.rs.c0.p2.r0_to_r2",
+      "sender": 0,
+      "receiver": 2,
+      "extent": {
+        "offset_units": 2,
+        "length_units": 1,
+        "total_units": 4
+      },
+      "source": {
+        "buffer": "input",
+        "range": {
+          "offset_units": 2,
+          "length_units": 1,
+          "total_units": 4
+        }
+      },
+      "destination": {
+        "buffer": "recv_fifo",
+        "transfer": "pairwise.rs.c0.p2.r0_to_r2"
+      }
+    },
+    {
+      "id": "pairwise.rs.c0.p2.r1_to_r3",
+      "sender": 1,
+      "receiver": 3,
+      "extent": {
+        "offset_units": 3,
+        "length_units": 1,
+        "total_units": 4
+      },
+      "source": {
+        "buffer": "input",
+        "range": {
+          "offset_units": 3,
+          "length_units": 1,
+          "total_units": 4
+        }
+      },
+      "destination": {
+        "buffer": "recv_fifo",
+        "transfer": "pairwise.rs.c0.p2.r1_to_r3"
+      }
+    },
+    {
+      "id": "pairwise.rs.c0.p2.r2_to_r0",
+      "sender": 2,
+      "receiver": 0,
+      "extent": {
+        "offset_units": 0,
+        "length_units": 1,
+        "total_units": 4
+      },
+      "source": {
+        "buffer": "input",
+        "range": {
+          "offset_units": 0,
+          "length_units": 1,
+          "total_units": 4
+        }
+      },
+      "destination": {
+        "buffer": "recv_fifo",
+        "transfer": "pairwise.rs.c0.p2.r2_to_r0"
+      }
+    },
+    {
+      "id": "pairwise.rs.c0.p2.r3_to_r1",
+      "sender": 3,
+      "receiver": 1,
+      "extent": {
+        "offset_units": 1,
+        "length_units": 1,
+        "total_units": 4
+      },
+      "source": {
+        "buffer": "input",
+        "range": {
+          "offset_units": 1,
+          "length_units": 1,
+          "total_units": 4
+        }
+      },
+      "destination": {
+        "buffer": "recv_fifo",
+        "transfer": "pairwise.rs.c0.p2.r3_to_r1"
+      }
+    },
+    {
+      "id": "pairwise.rs.c0.p3.r0_to_r3",
+      "sender": 0,
+      "receiver": 3,
+      "extent": {
+        "offset_units": 3,
+        "length_units": 1,
+        "total_units": 4
+      },
+      "source": {
+        "buffer": "input",
+        "range": {
+          "offset_units": 3,
+          "length_units": 1,
+          "total_units": 4
+        }
+      },
+      "destination": {
+        "buffer": "recv_fifo",
+        "transfer": "pairwise.rs.c0.p3.r0_to_r3"
+      }
+    },
+    {
+      "id": "pairwise.rs.c0.p3.r1_to_r0",
+      "sender": 1,
+      "receiver": 0,
+      "extent": {
+        "offset_units": 0,
+        "length_units": 1,
+        "total_units": 4
+      },
+      "source": {
+        "buffer": "input",
+        "range": {
+          "offset_units": 0,
+          "length_units": 1,
+          "total_units": 4
+        }
+      },
+      "destination": {
+        "buffer": "recv_fifo",
+        "transfer": "pairwise.rs.c0.p3.r1_to_r0"
+      }
+    },
+    {
+      "id": "pairwise.rs.c0.p3.r2_to_r1",
+      "sender": 2,
+      "receiver": 1,
+      "extent": {
+        "offset_units": 1,
+        "length_units": 1,
+        "total_units": 4
+      },
+      "source": {
+        "buffer": "input",
+        "range": {
+          "offset_units": 1,
+          "length_units": 1,
+          "total_units": 4
+        }
+      },
+      "destination": {
+        "buffer": "recv_fifo",
+        "transfer": "pairwise.rs.c0.p3.r2_to_r1"
+      }
+    },
+    {
+      "id": "pairwise.rs.c0.p3.r3_to_r2",
+      "sender": 3,
+      "receiver": 2,
+      "extent": {
+        "offset_units": 2,
+        "length_units": 1,
+        "total_units": 4
+      },
+      "source": {
+        "buffer": "input",
+        "range": {
+          "offset_units": 2,
+          "length_units": 1,
+          "total_units": 4
+        }
+      },
+      "destination": {
+        "buffer": "recv_fifo",
+        "transfer": "pairwise.rs.c0.p3.r3_to_r2"
+      }
+    }
+  ],
+  "rank_programs": [
+    {
+      "rank": 0,
+      "gpu_steps": [
+        {
+          "id": "rank0.entry_publish",
+          "consume": [],
+          "wait_send_completed": [],
+          "operations": [],
+          "publish": [
+            "pairwise.rs.c0.p1.r0_to_r1",
+            "pairwise.rs.c0.p2.r0_to_r2",
+            "pairwise.rs.c0.p3.r0_to_r3"
+          ]
+        },
+        {
+          "id": "rank0.rs.chunk0.group0",
+          "consume": [
+            "pairwise.rs.c0.p1.r3_to_r0"
+          ],
+          "wait_send_completed": [],
+          "operations": [
+            {
+              "id": "rank0.rs.chunk0.group0.reduce",
+              "primitive": "reduce",
+              "sources": [
+                {
+                  "buffer": "input",
+                  "range": {
+                    "offset_units": 0,
+                    "length_units": 1,
+                    "total_units": 4
+                  }
+                },
+                {
+                  "buffer": "recv_fifo",
+                  "transfer": "pairwise.rs.c0.p1.r3_to_r0"
+                }
+              ],
+              "destinations": [
+                {
+                  "buffer": "output",
+                  "range": {
+                    "offset_units": 0,
+                    "length_units": 1,
+                    "total_units": 1
+                  }
+                }
+              ]
+            }
+          ],
+          "publish": []
+        },
+        {
+          "id": "rank0.rs.chunk0.group1",
+          "consume": [
+            "pairwise.rs.c0.p2.r2_to_r0"
+          ],
+          "wait_send_completed": [],
+          "operations": [
+            {
+              "id": "rank0.rs.chunk0.group1.reduce",
+              "primitive": "reduce",
+              "sources": [
+                {
+                  "buffer": "output",
+                  "range": {
+                    "offset_units": 0,
+                    "length_units": 1,
+                    "total_units": 1
+                  }
+                },
+                {
+                  "buffer": "recv_fifo",
+                  "transfer": "pairwise.rs.c0.p2.r2_to_r0"
+                }
+              ],
+              "destinations": [
+                {
+                  "buffer": "output",
+                  "range": {
+                    "offset_units": 0,
+                    "length_units": 1,
+                    "total_units": 1
+                  }
+                }
+              ]
+            }
+          ],
+          "publish": []
+        },
+        {
+          "id": "rank0.rs.chunk0.group2",
+          "consume": [
+            "pairwise.rs.c0.p3.r1_to_r0"
+          ],
+          "wait_send_completed": [],
+          "operations": [
+            {
+              "id": "rank0.rs.chunk0.group2.reduce",
+              "primitive": "reduce",
+              "sources": [
+                {
+                  "buffer": "output",
+                  "range": {
+                    "offset_units": 0,
+                    "length_units": 1,
+                    "total_units": 1
+                  }
+                },
+                {
+                  "buffer": "recv_fifo",
+                  "transfer": "pairwise.rs.c0.p3.r1_to_r0"
+                }
+              ],
+              "destinations": [
+                {
+                  "buffer": "output",
+                  "range": {
+                    "offset_units": 0,
+                    "length_units": 1,
+                    "total_units": 1
+                  }
+                }
+              ]
+            }
+          ],
+          "publish": []
+        }
+      ],
+      "proxy_transfers": [
+        "pairwise.rs.c0.p1.r0_to_r1",
+        "pairwise.rs.c0.p2.r0_to_r2",
+        "pairwise.rs.c0.p3.r0_to_r3"
+      ]
+    },
+    {
+      "rank": 1,
+      "gpu_steps": [
+        {
+          "id": "rank1.entry_publish",
+          "consume": [],
+          "wait_send_completed": [],
+          "operations": [],
+          "publish": [
+            "pairwise.rs.c0.p1.r1_to_r2",
+            "pairwise.rs.c0.p2.r1_to_r3",
+            "pairwise.rs.c0.p3.r1_to_r0"
+          ]
+        },
+        {
+          "id": "rank1.rs.chunk0.group0",
+          "consume": [
+            "pairwise.rs.c0.p1.r0_to_r1"
+          ],
+          "wait_send_completed": [],
+          "operations": [
+            {
+              "id": "rank1.rs.chunk0.group0.reduce",
+              "primitive": "reduce",
+              "sources": [
+                {
+                  "buffer": "input",
+                  "range": {
+                    "offset_units": 1,
+                    "length_units": 1,
+                    "total_units": 4
+                  }
+                },
+                {
+                  "buffer": "recv_fifo",
+                  "transfer": "pairwise.rs.c0.p1.r0_to_r1"
+                }
+              ],
+              "destinations": [
+                {
+                  "buffer": "output",
+                  "range": {
+                    "offset_units": 0,
+                    "length_units": 1,
+                    "total_units": 1
+                  }
+                }
+              ]
+            }
+          ],
+          "publish": []
+        },
+        {
+          "id": "rank1.rs.chunk0.group1",
+          "consume": [
+            "pairwise.rs.c0.p2.r3_to_r1"
+          ],
+          "wait_send_completed": [],
+          "operations": [
+            {
+              "id": "rank1.rs.chunk0.group1.reduce",
+              "primitive": "reduce",
+              "sources": [
+                {
+                  "buffer": "output",
+                  "range": {
+                    "offset_units": 0,
+                    "length_units": 1,
+                    "total_units": 1
+                  }
+                },
+                {
+                  "buffer": "recv_fifo",
+                  "transfer": "pairwise.rs.c0.p2.r3_to_r1"
+                }
+              ],
+              "destinations": [
+                {
+                  "buffer": "output",
+                  "range": {
+                    "offset_units": 0,
+                    "length_units": 1,
+                    "total_units": 1
+                  }
+                }
+              ]
+            }
+          ],
+          "publish": []
+        },
+        {
+          "id": "rank1.rs.chunk0.group2",
+          "consume": [
+            "pairwise.rs.c0.p3.r2_to_r1"
+          ],
+          "wait_send_completed": [],
+          "operations": [
+            {
+              "id": "rank1.rs.chunk0.group2.reduce",
+              "primitive": "reduce",
+              "sources": [
+                {
+                  "buffer": "output",
+                  "range": {
+                    "offset_units": 0,
+                    "length_units": 1,
+                    "total_units": 1
+                  }
+                },
+                {
+                  "buffer": "recv_fifo",
+                  "transfer": "pairwise.rs.c0.p3.r2_to_r1"
+                }
+              ],
+              "destinations": [
+                {
+                  "buffer": "output",
+                  "range": {
+                    "offset_units": 0,
+                    "length_units": 1,
+                    "total_units": 1
+                  }
+                }
+              ]
+            }
+          ],
+          "publish": []
+        }
+      ],
+      "proxy_transfers": [
+        "pairwise.rs.c0.p1.r1_to_r2",
+        "pairwise.rs.c0.p2.r1_to_r3",
+        "pairwise.rs.c0.p3.r1_to_r0"
+      ]
+    },
+    {
+      "rank": 2,
+      "gpu_steps": [
+        {
+          "id": "rank2.entry_publish",
+          "consume": [],
+          "wait_send_completed": [],
+          "operations": [],
+          "publish": [
+            "pairwise.rs.c0.p1.r2_to_r3",
+            "pairwise.rs.c0.p2.r2_to_r0",
+            "pairwise.rs.c0.p3.r2_to_r1"
+          ]
+        },
+        {
+          "id": "rank2.rs.chunk0.group0",
+          "consume": [
+            "pairwise.rs.c0.p1.r1_to_r2"
+          ],
+          "wait_send_completed": [],
+          "operations": [
+            {
+              "id": "rank2.rs.chunk0.group0.reduce",
+              "primitive": "reduce",
+              "sources": [
+                {
+                  "buffer": "input",
+                  "range": {
+                    "offset_units": 2,
+                    "length_units": 1,
+                    "total_units": 4
+                  }
+                },
+                {
+                  "buffer": "recv_fifo",
+                  "transfer": "pairwise.rs.c0.p1.r1_to_r2"
+                }
+              ],
+              "destinations": [
+                {
+                  "buffer": "output",
+                  "range": {
+                    "offset_units": 0,
+                    "length_units": 1,
+                    "total_units": 1
+                  }
+                }
+              ]
+            }
+          ],
+          "publish": []
+        },
+        {
+          "id": "rank2.rs.chunk0.group1",
+          "consume": [
+            "pairwise.rs.c0.p2.r0_to_r2"
+          ],
+          "wait_send_completed": [],
+          "operations": [
+            {
+              "id": "rank2.rs.chunk0.group1.reduce",
+              "primitive": "reduce",
+              "sources": [
+                {
+                  "buffer": "output",
+                  "range": {
+                    "offset_units": 0,
+                    "length_units": 1,
+                    "total_units": 1
+                  }
+                },
+                {
+                  "buffer": "recv_fifo",
+                  "transfer": "pairwise.rs.c0.p2.r0_to_r2"
+                }
+              ],
+              "destinations": [
+                {
+                  "buffer": "output",
+                  "range": {
+                    "offset_units": 0,
+                    "length_units": 1,
+                    "total_units": 1
+                  }
+                }
+              ]
+            }
+          ],
+          "publish": []
+        },
+        {
+          "id": "rank2.rs.chunk0.group2",
+          "consume": [
+            "pairwise.rs.c0.p3.r3_to_r2"
+          ],
+          "wait_send_completed": [],
+          "operations": [
+            {
+              "id": "rank2.rs.chunk0.group2.reduce",
+              "primitive": "reduce",
+              "sources": [
+                {
+                  "buffer": "output",
+                  "range": {
+                    "offset_units": 0,
+                    "length_units": 1,
+                    "total_units": 1
+                  }
+                },
+                {
+                  "buffer": "recv_fifo",
+                  "transfer": "pairwise.rs.c0.p3.r3_to_r2"
+                }
+              ],
+              "destinations": [
+                {
+                  "buffer": "output",
+                  "range": {
+                    "offset_units": 0,
+                    "length_units": 1,
+                    "total_units": 1
+                  }
+                }
+              ]
+            }
+          ],
+          "publish": []
+        }
+      ],
+      "proxy_transfers": [
+        "pairwise.rs.c0.p1.r2_to_r3",
+        "pairwise.rs.c0.p2.r2_to_r0",
+        "pairwise.rs.c0.p3.r2_to_r1"
+      ]
+    },
+    {
+      "rank": 3,
+      "gpu_steps": [
+        {
+          "id": "rank3.entry_publish",
+          "consume": [],
+          "wait_send_completed": [],
+          "operations": [],
+          "publish": [
+            "pairwise.rs.c0.p1.r3_to_r0",
+            "pairwise.rs.c0.p2.r3_to_r1",
+            "pairwise.rs.c0.p3.r3_to_r2"
+          ]
+        },
+        {
+          "id": "rank3.rs.chunk0.group0",
+          "consume": [
+            "pairwise.rs.c0.p1.r2_to_r3"
+          ],
+          "wait_send_completed": [],
+          "operations": [
+            {
+              "id": "rank3.rs.chunk0.group0.reduce",
+              "primitive": "reduce",
+              "sources": [
+                {
+                  "buffer": "input",
+                  "range": {
+                    "offset_units": 3,
+                    "length_units": 1,
+                    "total_units": 4
+                  }
+                },
+                {
+                  "buffer": "recv_fifo",
+                  "transfer": "pairwise.rs.c0.p1.r2_to_r3"
+                }
+              ],
+              "destinations": [
+                {
+                  "buffer": "output",
+                  "range": {
+                    "offset_units": 0,
+                    "length_units": 1,
+                    "total_units": 1
+                  }
+                }
+              ]
+            }
+          ],
+          "publish": []
+        },
+        {
+          "id": "rank3.rs.chunk0.group1",
+          "consume": [
+            "pairwise.rs.c0.p2.r1_to_r3"
+          ],
+          "wait_send_completed": [],
+          "operations": [
+            {
+              "id": "rank3.rs.chunk0.group1.reduce",
+              "primitive": "reduce",
+              "sources": [
+                {
+                  "buffer": "output",
+                  "range": {
+                    "offset_units": 0,
+                    "length_units": 1,
+                    "total_units": 1
+                  }
+                },
+                {
+                  "buffer": "recv_fifo",
+                  "transfer": "pairwise.rs.c0.p2.r1_to_r3"
+                }
+              ],
+              "destinations": [
+                {
+                  "buffer": "output",
+                  "range": {
+                    "offset_units": 0,
+                    "length_units": 1,
+                    "total_units": 1
+                  }
+                }
+              ]
+            }
+          ],
+          "publish": []
+        },
+        {
+          "id": "rank3.rs.chunk0.group2",
+          "consume": [
+            "pairwise.rs.c0.p3.r0_to_r3"
+          ],
+          "wait_send_completed": [],
+          "operations": [
+            {
+              "id": "rank3.rs.chunk0.group2.reduce",
+              "primitive": "reduce",
+              "sources": [
+                {
+                  "buffer": "output",
+                  "range": {
+                    "offset_units": 0,
+                    "length_units": 1,
+                    "total_units": 1
+                  }
+                },
+                {
+                  "buffer": "recv_fifo",
+                  "transfer": "pairwise.rs.c0.p3.r0_to_r3"
+                }
+              ],
+              "destinations": [
+                {
+                  "buffer": "output",
+                  "range": {
+                    "offset_units": 0,
+                    "length_units": 1,
+                    "total_units": 1
+                  }
+                }
+              ]
+            }
+          ],
+          "publish": []
+        }
+      ],
+      "proxy_transfers": [
+        "pairwise.rs.c0.p1.r3_to_r0",
+        "pairwise.rs.c0.p2.r3_to_r1",
+        "pairwise.rs.c0.p3.r3_to_r2"
+      ]
+    }
+  ]
+}

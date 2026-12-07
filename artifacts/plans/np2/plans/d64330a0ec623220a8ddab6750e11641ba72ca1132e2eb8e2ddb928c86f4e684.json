@@ -1,0 +1,198 @@
+{
+  "format": "ce-connection-v2",
+  "name": "allreduce_direct_replicate_reduce_np2_m16_k1_inplace",
+  "collective": "allreduce",
+  "buffer_aliasing": "exact",
+  "num_blocks": 16,
+  "num_threads_per_block": 512,
+  "buffer_alignment": 16,
+  "message_size_constraints": {
+    "min_bytes": 1048576,
+    "max_bytes": 1073741824,
+    "multiple_of": 16
+  },
+  "metadata": {
+    "template": "direct_replicate_reduce",
+    "chunk_count": 1,
+    "reduction_groups": [
+      [
+        1
+      ]
+    ],
+    "proxy_order": "chunk_major",
+    "grouping_search": {
+      "transitions": 1,
+      "rejected_transitions": 0,
+      "pruned_labels": 0,
+      "bound_pruned_labels": 0,
+      "peak_labels": 1,
+      "terminal_labels": 1,
+      "simulated_events": 16,
+      "warm_start_candidates": 1
+    },
+    "grouping_latency_us": 37.813494413693476,
+    "inplace": true
+  },
+  "transfers": [
+    {
+      "id": "direct.c0.p1.r0_to_r1",
+      "sender": 0,
+      "receiver": 1,
+      "extent": {
+        "offset_units": 0,
+        "length_units": 1,
+        "total_units": 1
+      },
+      "source": {
+        "buffer": "input",
+        "range": {
+          "offset_units": 0,
+          "length_units": 1,
+          "total_units": 1
+        }
+      },
+      "destination": {
+        "buffer": "recv_fifo",
+        "transfer": "direct.c0.p1.r0_to_r1"
+      }
+    },
+    {
+      "id": "direct.c0.p1.r1_to_r0",
+      "sender": 1,
+      "receiver": 0,
+      "extent": {
+        "offset_units": 0,
+        "length_units": 1,
+        "total_units": 1
+      },
+      "source": {
+        "buffer": "input",
+        "range": {
+          "offset_units": 0,
+          "length_units": 1,
+          "total_units": 1
+        }
+      },
+      "destination": {
+        "buffer": "recv_fifo",
+        "transfer": "direct.c0.p1.r1_to_r0"
+      }
+    }
+  ],
+  "rank_programs": [
+    {
+      "rank": 0,
+      "gpu_steps": [
+        {
+          "id": "rank0.entry_publish",
+          "consume": [],
+          "wait_send_completed": [],
+          "operations": [],
+          "publish": [
+            "direct.c0.p1.r0_to_r1"
+          ]
+        },
+        {
+          "id": "rank0.chunk0.group0",
+          "consume": [
+            "direct.c0.p1.r1_to_r0"
+          ],
+          "wait_send_completed": [
+            "direct.c0.p1.r0_to_r1"
+          ],
+          "operations": [
+            {
+              "id": "rank0.chunk0.group0.reduce",
+              "primitive": "reduce",
+              "sources": [
+                {
+                  "buffer": "input",
+                  "range": {
+                    "offset_units": 0,
+                    "length_units": 1,
+                    "total_units": 1
+                  }
+                },
+                {
+                  "buffer": "recv_fifo",
+                  "transfer": "direct.c0.p1.r1_to_r0"
+                }
+              ],
+              "destinations": [
+                {
+                  "buffer": "output",
+                  "range": {
+                    "offset_units": 0,
+                    "length_units": 1,
+                    "total_units": 1
+                  }
+                }
+              ]
+            }
+          ],
+          "publish": []
+        }
+      ],
+      "proxy_transfers": [
+        "direct.c0.p1.r0_to_r1"
+      ]
+    },
+    {
+      "rank": 1,
+      "gpu_steps": [
+        {
+          "id": "rank1.entry_publish",
+          "consume": [],
+          "wait_send_completed": [],
+          "operations": [],
+          "publish": [
+            "direct.c0.p1.r1_to_r0"
+          ]
+        },
+        {
+          "id": "rank1.chunk0.group0",
+          "consume": [
+            "direct.c0.p1.r0_to_r1"
+          ],
+          "wait_send_completed": [
+            "direct.c0.p1.r1_to_r0"
+          ],
+          "operations": [
+            {
+              "id": "rank1.chunk0.group0.reduce",
+              "primitive": "reduce",
+              "sources": [
+                {
+                  "buffer": "input",
+                  "range": {
+                    "offset_units": 0,
+                    "length_units": 1,
+                    "total_units": 1
+                  }
+                },
+                {
+                  "buffer": "recv_fifo",
+                  "transfer": "direct.c0.p1.r0_to_r1"
+                }
+              ],
+              "destinations": [
+                {
+                  "buffer": "output",
+                  "range": {
+                    "offset_units": 0,
+                    "length_units": 1,
+                    "total_units": 1
+                  }
+                }
+              ]
+            }
+          ],
+          "publish": []
+        }
+      ],
+      "proxy_transfers": [
+        "direct.c0.p1.r1_to_r0"
+      ]
+    }
+  ]
+}

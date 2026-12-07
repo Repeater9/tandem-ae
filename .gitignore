@@ -1,0 +1,38 @@
+# Build artifacts
+bench/bench
+bench/bench_custom_ar
+*.o
+build/
+/build-*/
+nano-ccl/build/
+
+# Results and profiles
+*/results/
+*.nsys-rep
+*.ncu-rep
+*.sqlite
+*.qdstrm
+
+# Plots (generated)
+*/plots/*.png
+*/plots/*.pdf
+
+# Environment
+.claude/
+.codex/
+
+logs/
+results/
+
+# Editor settings
+.vscode/
+.cache
+exp/
+
+__pycache__
+
+# Local session handoff and transfer artifacts
+/BUNDLE_MANIFEST.sha256
+/REMOTE_READ_FIRST.txt
+/SESSION_READ_FIRST.md
+/tandem-schedule-explorer-remote.tar.gz

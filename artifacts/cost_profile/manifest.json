@@ -1,0 +1,68 @@
+{
+  "profile_id": "current",
+  "platform": {
+    "gpu_models": [
+      "NVIDIA A800-SXM4-80GB",
+      "NVIDIA A800-SXM4-80GB"
+    ],
+    "cuda_toolkit": "12.8",
+    "driver_versions": [
+      "580.95.05"
+    ]
+  },
+  "backends": [
+    "host"
+  ],
+  "measurements": {
+    "transfer": {
+      "warmups": 2,
+      "iterations": 10,
+      "predecessor_bytes": 67108864
+    },
+    "control": {
+      "warmups": 10,
+      "iterations": 100,
+      "counter_iterations": 2048,
+      "batches": 8
+    },
+    "reduction": {
+      "threads": 512,
+      "warmups": 5,
+      "iterations": 15,
+      "repetitions": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32
+      ]
+    },
+    "overlap": {
+      "baseline_sha256": {
+        "ce_transfer/costs.csv": "af28a71477bc95a2bfad3653e3d2c72dbec968399d35f970313ce9fb287814a4",
+        "reduction/costs.csv": "b2767904aeaa6fec2bc3ba30b8310c89054c3d425ca26ff9bb91b56afc7f13f7"
+      },
+      "direction": "bidirectional",
+      "threads": 512,
+      "predecessor_bytes": 67108864,
+      "warmups": 5,
+      "iterations": 30
+    }
+  },
+  "format": "cost-profiler-v2",
+  "datasets": {
+    "ce_transfer/costs.csv": {
+      "sha256": "af28a71477bc95a2bfad3653e3d2c72dbec968399d35f970313ce9fb287814a4"
+    },
+    "reduction/costs.csv": {
+      "sha256": "b2767904aeaa6fec2bc3ba30b8310c89054c3d425ca26ff9bb91b56afc7f13f7"
+    },
+    "control/costs.csv": {
+      "sha256": "6e11e5128d3151f79edade9b2cf2c86bcd10091ffc9fb9c3eb6000b9399a0013"
+    },
+    "overlap/costs.csv": {
+      "sha256": "687f23a31bf8007dee348c7a7e33dd3618d5301b58dc7908a62acab1be61fa01"
+    }
+  }
+}

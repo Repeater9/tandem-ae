@@ -1,0 +1,10 @@
+{
+  "nranks": 2,
+  "datatype": "bfloat16",
+  "sizes_mib": [1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024],
+  "sms": [8, 10, 12, 14, 16, 18, 20, 22, 24],
+  "chunks": [1, 2, 4],
+  "modes": ["allreduce_inplace", "reduce_scatter_out_of_place"],
+  "fifo_slot_bytes": 268435456,
+  "scratch_bytes": 1073741824
+}

@@ -1,0 +1,1 @@
+"""Executable collective template implementations."""

@@ -1,0 +1,5 @@
+/build/
+/*.egg-info/
+/torch_collectives/_C*.so
+/**/__pycache__/
+
